@@ -1,0 +1,1216 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Beamer Presentation
+% LaTeX Template
+% Version 2.0 (March 8, 2022)
+%
+% This template originates from:
+% https://www.LaTeXTemplates.com
+%
+% Author:
+% Vel (vel@latextemplates.com)
+%
+% License:
+% CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[
+	11pt, % Set the default font size, options include: 8pt, 9pt, 10pt, 11pt, 12pt, 14pt, 17pt, 20pt
+	%t, % Uncomment to vertically align all slide content to the top of the slide, rather than the default centered
+	%aspectratio=169, % Uncomment to set the aspect ratio to a 16:9 ratio which matches the aspect ratio of 1080p and 4K screens and projectors
+    xcolor=table
+]{beamer}
+
+\graphicspath{{Images/}{./}} % Specifies where to look for included images (trailing slash required)
+
+\usepackage{booktabs} % Allows the use of \toprule, \midrule and \bottomrule for better rules in tables
+\usepackage{colortbl} % defines \cellcolor
+
+
+%----------------------------------------------------------------------------------------
+%	SELECT LAYOUT THEME
+%----------------------------------------------------------------------------------------
+
+% Beamer comes with a number of default layout themes which change the colors and layouts of slides. Below is a list of all themes available, uncomment each in turn to see what they look like.
+
+%\usetheme{default}
+%\usetheme{AnnArbor}
+%\usetheme{Antibes}
+%\usetheme{Bergen}
+%\usetheme{Berkeley}
+%\usetheme{Berlin}
+%\usetheme{Boadilla}
+\usetheme{CambridgeUS}
+%\usetheme{Copenhagen}
+%\usetheme{Darmstadt}
+%\usetheme{Dresden}
+%\usetheme{Frankfurt}
+%\usetheme{Goettingen}
+%\usetheme{Hannover}
+%\usetheme{Ilmenau}
+%\usetheme{JuanLesPins}
+%\usetheme{Luebeck}
+% \usetheme{Madrid}
+%\usetheme{Malmoe}
+%\usetheme{Marburg}
+%\usetheme{Montpellier}
+%\usetheme{PaloAlto}
+%\usetheme{Pittsburgh}
+%\usetheme{Rochester}
+%\usetheme{Singapore}
+%\usetheme{Szeged}
+%\usetheme{Warsaw}
+
+%----------------------------------------------------------------------------------------
+%	SELECT COLOR THEME
+%----------------------------------------------------------------------------------------
+
+% Beamer comes with a number of color themes that can be applied to any layout theme to change its colors. Uncomment each of these in turn to see how they change the colors of your selected layout theme.
+
+%\usecolortheme{albatross}
+\usecolortheme{beaver}
+%\usecolortheme{beetle}
+%\usecolortheme{crane}
+%\usecolortheme{dolphin}
+%\usecolortheme{dove}
+%\usecolortheme{fly}
+%\usecolortheme{lily}
+%\usecolortheme{monarca}
+%\usecolortheme{seagull}
+%\usecolortheme{seahorse}
+%\usecolortheme{spruce}
+%\usecolortheme{whale}
+%\usecolortheme{wolverine}
+
+%----------------------------------------------------------------------------------------
+%	SELECT FONT THEME & FONTS
+%----------------------------------------------------------------------------------------
+
+% Beamer comes with several font themes to easily change the fonts used in various parts of the presentation. Review the comments beside each one to decide if you would like to use it. Note that additional options can be specified for several of these font themes, consult the beamer documentation for more information.
+
+\usefonttheme{default} % Typeset using the default sans serif font
+%\usefonttheme{serif} % Typeset using the default serif font (make sure a sans font isn't being set as the default font if you use this option!)
+%\usefonttheme{structurebold} % Typeset important structure text (titles, headlines, footlines, sidebar, etc) in bold
+%\usefonttheme{structureitalicserif} % Typeset important structure text (titles, headlines, footlines, sidebar, etc) in italic serif
+%\usefonttheme{structuresmallcapsserif} % Typeset important structure text (titles, headlines, footlines, sidebar, etc) in small caps serif
+
+%------------------------------------------------
+
+%\usepackage{mathptmx} % Use the Times font for serif text
+\usepackage{palatino} % Use the Palatino font for serif text
+
+%\usepackage{helvet} % Use the Helvetica font for sans serif text
+\usepackage[default]{opensans} % Use the Open Sans font for sans serif text
+%\usepackage[default]{FiraSans} % Use the Fira Sans font for sans serif text
+%\usepackage[default]{lato} % Use the Lato font for sans serif text
+
+%----------------------------------------------------------------------------------------
+%	SELECT INNER THEME
+%----------------------------------------------------------------------------------------
+
+% Inner themes change the styling of internal slide elements, for example: bullet points, blocks, bibliography entries, title pages, theorems, etc. Uncomment each theme in turn to see what changes it makes to your presentation.
+
+%\useinnertheme{default}
+\useinnertheme{circles}
+%\useinnertheme{rectangles}
+%\useinnertheme{rounded}
+%\useinnertheme{inmargin}
+
+%----------------------------------------------------------------------------------------
+%	SELECT OUTER THEME
+%----------------------------------------------------------------------------------------
+
+% Outer themes change the overall layout of slides, such as: header and footer lines, sidebars and slide titles. Uncomment each theme in turn to see what changes it makes to your presentation.
+
+%\useoutertheme{default}
+%\useoutertheme{infolines}
+%\useoutertheme{miniframes}
+%\useoutertheme{smoothbars}
+%\useoutertheme{sidebar}
+%\useoutertheme{split}
+%\useoutertheme{shadow}
+%\useoutertheme{tree}
+%\useoutertheme{smoothtree}
+
+%\setbeamertemplate{footline} % Uncomment this line to remove the footer line in all slides
+%\setbeamertemplate{footline}[page number] % Uncomment this line to replace the footer line in all slides with a simple slide count
+
+%\setbeamertemplate{navigation symbols}{} % Uncomment this line to remove the navigation symbols from the bottom of all slides
+
+
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{multirow}
+
+\usetikzlibrary{arrows, arrows.meta, backgrounds, calc, calligraphy, decorations, decorations.pathreplacing, external, fit, hobby, matrix, positioning, shapes}
+\usepgfplotslibrary{fillbetween}
+
+\pgfplotsset{compat=1.18}
+
+\makeatletter
+% start with some helper code
+% This is the vertical rule that is inserted
+\newcommand*{\algrule}[1][\algorithmicindent]{%
+  \makebox[#1][l]{%
+    \hspace*{.2em}% <------------- This is where the rule starts from
+    \vrule height .75\baselineskip depth .25\baselineskip
+  }
+}
+
+\newcount\ALG@printindent@tempcnta
+\def\ALG@printindent{%
+    \ifnum \theALG@nested>0% is there anything to print
+    \ifx\ALG@text\ALG@x@notext% is this an end group without any text?
+    % do nothing
+    \else
+    \unskip
+    % draw a rule for each indent level
+    \ALG@printindent@tempcnta=1
+    \loop
+    \algrule[\csname ALG@ind@\the\ALG@printindent@tempcnta\endcsname]%
+    \advance \ALG@printindent@tempcnta 1
+    \ifnum \ALG@printindent@tempcnta<\numexpr\theALG@nested+1\relax
+    \repeat
+    \fi
+    \fi
+}
+% the following line injects our new indent handling code in place of the default spacing
+\patchcmd{\ALG@doentity}{\noindent\hskip\ALG@tlm}{\ALG@printindent}{}{\errmessage{failed to patch}}
+\patchcmd{\ALG@doentity}{\item[]\nointerlineskip}{}{}{} % no spurious vertical space
+% end vertical rule patch for algorithmicx
+\makeatother
+
+%----------------------------------------------------------------------------------------
+%	PRESENTATION INFORMATION
+%----------------------------------------------------------------------------------------
+
+\title[NS-BRKGA]{AN EVOLUTIONARY ALGORITHM \\ APPLIED TO CONTINUOUS BI-OBJECTIVE OPTIMIZATION PROBLEMS} % The short title in the optional parameter appears at the bottom of every slide, the full title in the main parameter is only on the title page
+
+\subtitle{Non-dominated Sorting Biased Random-Key Genetic Algorithm} % Presentation subtitle, remove this command if a subtitle isn't required
+
+\author[Luis H. P. Mendes (IC - UNICAMP)]{Luis H. P. Mendes \and Fábio L. Usberti \and Mário C. San Felice} % Presenter name(s), the optional parameter can contain a shortened version to appear on the bottom of every slide, while the main parameter will appear on the title slide
+
+\institute[]{Instituto de Computação \\ Universidade Estadual de Campinas \\ \medskip \textit{luis.mendes@ic.unicamp.br}} % Your institution, the optional parameter can be used for the institution shorthand and will appear on the bottom of every slide after author names, while the required parameter is used on the title slide and can include your email address or additional information on separate lines
+
+\date[November 08, 2023]{55° Simpósio Brasileiro de Pesquisa Operacional \\ (LV SBPO)} % Presentation date or conference/meeting name, the optional parameter can contain a shortened version to appear on the bottom of every slide, while the required parameter value is output to the title slide
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	TITLE SLIDE
+%----------------------------------------------------------------------------------------
+
+\begin{frame}
+	\titlepage % Output the title slide, automatically created using the text entered in the PRESENTATION INFORMATION block above
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+%	TABLE OF CONTENTS SLIDE
+%----------------------------------------------------------------------------------------
+
+% The table of contents outputs the sections and subsections that appear in your presentation, specified with the standard \section and \subsection commands. You may either display all sections and subsections on one slide with \tableofcontents, or display each section at a time on subsequent slides with \tableofcontents[pausesections]. The latter is useful if you want to step through each section and mention what you will discuss.
+
+% \begin{frame}
+% 	\frametitle{Presentation Overview} % Slide title, remove this command for no title
+	
+% 	\tableofcontents % Output the table of contents (all sections on one slide)
+% 	%\tableofcontents[pausesections] % Output the table of contents (break sections up across separate slides)
+% \end{frame}
+
+%----------------------------------------------------------------------------------------
+%	PRESENTATION BODY SLIDES
+%----------------------------------------------------------------------------------------
+
+\section{Multi-Objective Optimization}
+
+\begin{frame}[plain] % The optional argument 'plain' hides the headline and footline
+	\begin{center}
+		{\Huge Multi-Objective \\ Optimization}
+	\end{center}
+\end{frame}
+
+% \begin{frame}
+%     \frametitle{Single-Objective Optimization}
+%     \framesubtitle{Definition}
+
+%     Formally, a single-objective optimization problem can be stated as: 
+    
+%     $$\underset{x \in \mathcal{X}}{\textrm{optimize }} f(x) \text{,}$$
+    
+%     where:
+%     \begin{itemize}
+%         \item $\mathcal{X} \subset \mathbb{R}^{n}$ is a $n$-dimensional set of feasible solutions;
+%         \item $f: \mathcal{X} \rightarrow \mathbb{R}$ is a real-valued objective function that associates \\ each feasible solution $x \in \mathcal{X}$ to its cost or value $f(x)$.
+%     \end{itemize}
+% \end{frame}
+
+% \begin{frame}
+%     \frametitle{Single-Objective Optimization}
+%     \framesubtitle{Bounds and local/global optima}
+
+%     \begin{figure}[ht!]
+%         \includegraphics[page=1]{tikz/Single-Objective Optimization.pdf}
+%     \end{figure}
+% \end{frame}
+
+\begin{frame}
+    \frametitle{Definition}
+
+    A Multi-objective Optimization Problem~(MOP) can be stated as:
+
+    \only<1>{
+        % $$\underset{x \in \mathcal{X}}{\textrm{optimize }} \mathbf{f}(x) = (f_{1}(x), f_{2}(x), \ldots, f_{m}(x))^{T} \text{\textcolor{white}{,}}$$
+        $$\min_{x \in \mathcal{X}}{\mathbf{f}(x) = (f_{1}(x), f_{2}(x), \ldots, f_{m}(x))^{T}} \text{\textcolor{white}{,}}$$
+
+        \textcolor{white}{where:}
+    }
+
+    \only<2->{
+        $$\min_{x \in \mathcal{X}}{\mathbf{f}(x) = (f_{1}(x), f_{2}(x), \ldots, f_{m}(x))^{T}} \text{,}$$
+
+        where:
+    }
+    
+    \begin{itemize}
+        \onslide<3->{
+            \item $\mathcal{X} \subseteq \mathbb{R}^{n}$ is an $n$-dimensional set of feasible solutions;
+        }
+        \onslide<4->{
+            \item $\mathbf{f} : \mathcal{X} \rightarrow \mathbb{R}^{m}$ consists of $m$ real-valued objective functions, \\where all of them needs to be minimized;
+        }
+        \onslide<5->{
+            \item and $\mathcal{Y} = \{\mathbf{f}(x) : x \in \mathcal{X}\} \subseteq \mathbb{R}^{m}$ is an attainable objective space.
+        }
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Definition}
+    \framesubtitle{Illustration}
+
+    \only<1>{
+        \begin{figure}[ht!]
+            \resizebox{\textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-Objective Optimization (1 of 7).pdf}
+            }
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}[ht!]
+            \resizebox{\textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-Objective Optimization (2 of 7).pdf}
+            }
+        \end{figure}
+    }
+    \only<3>{
+        \begin{figure}[ht!]
+            \resizebox{\textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-Objective Optimization (3 of 7).pdf}
+            }
+        \end{figure}
+    }
+    \only<4>{
+        \begin{figure}[ht!]
+            \resizebox{\textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-Objective Optimization (4 of 7).pdf}
+            }
+        \end{figure}
+    }
+    \only<5>{
+        \begin{figure}[ht!]
+            \resizebox{\textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-Objective Optimization (5 of 7).pdf}
+            }
+        \end{figure}
+    }
+    \only<6>{
+        \begin{figure}[ht!]
+            \resizebox{\textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-Objective Optimization (6 of 7).pdf}
+            }
+        \end{figure}
+    }
+    \only<7->{
+        \begin{figure}[ht!]
+            \resizebox{\textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-Objective Optimization (7 of 7).pdf}
+            }
+        \end{figure}
+    }
+\end{frame}
+
+\begin{frame}
+    \frametitle{Pareto Optimality}
+    
+    \begin{columns}[c]
+        \column{.48\textwidth} % Left column and width
+            Is a situation where no criterion can be made better off without making at least one other criterion worse off.
+            
+            ~\\
+            
+            Named after the Italian economist Vilfredo Pareto.
+
+        \column{.48\textwidth} % Right column and width
+        \begin{figure}[H!]
+            \resizebox{0.88 \textwidth}{!}{
+                \centering
+                \includegraphics[width=0.9\linewidth]{Images/Vilfredo_Pareto_1870s2.jpg}
+            }
+        \end{figure}
+    \end{columns}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Goals}
+
+    \only<1>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Goals of Multi-Objective Optimization (1 of 8).pdf}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Goals of Multi-Objective Optimization (2 of 8).pdf}
+        \end{figure}
+    }
+    \only<3>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Goals of Multi-Objective Optimization (3 of 8).pdf}
+        \end{figure}
+    }
+    \only<4>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Goals of Multi-Objective Optimization (4 of 8).pdf}
+        \end{figure}
+    }
+    \only<5>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Goals of Multi-Objective Optimization (5 of 8).pdf}
+        \end{figure}
+    }
+    \only<6>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Goals of Multi-Objective Optimization (6 of 8).pdf}
+        \end{figure}
+    }
+    \only<7>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Goals of Multi-Objective Optimization (7 of 8).pdf}
+        \end{figure}
+    }
+    \only<8->{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Goals of Multi-Objective Optimization (8 of 8).pdf}
+        \end{figure}
+    }
+\end{frame}
+
+\section{Non-dominated Sorting Biased Random-Key Genetic Algorithm}
+
+\begin{frame}[plain] % The optional argument 'plain' hides the headline and footline
+	\begin{center}
+		{\Huge Non-dominated Sorting \\ Biased Random-Key \\ Genetic Algorithm \\ (NS-BRKGA)}
+	\end{center}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Genetic Algorithm (GA)}
+
+    Paradigm that mimics natural evolution.
+    
+    ~\\
+
+    Analogy between a set of solutions and a population of individuals.
+    
+    ~\\
+    
+    Each individual is coded as a chromosome (string of genes).
+
+    \begin{figure}[H!]
+        \centering
+        \includegraphics[width=0.75\linewidth]{Images/evolution.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Genetic Algorithm (GA)}
+
+    \begin{columns}[c]
+        \column{.48\textwidth} % Left column and width
+        Each individual has a \\
+        fitness value related to \\
+        the solution quality.
+
+        ~\\
+
+        The population evolves over several generations.
+
+        ~\\
+
+        A new population is created using genetic operators (crossover and mutation).
+
+        ~\\
+
+        ``Survival of the fittest''
+
+        \column{.48\textwidth} % Right column and width
+        \begin{figure}[H!]
+            \resizebox{0.84 \textwidth}{!}{
+                \centering
+                \includegraphics[width=0.84\linewidth]{Images/darwin.png}
+            }
+        \end{figure}
+    \end{columns}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Random-Key Genetic Algorithm (RKGA)}
+    \framesubtitle{Chromosome representation \& Decoder}
+    
+    \only<1>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Decoder (1 of 4).pdf}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Decoder (2 of 4).pdf}
+        \end{figure}
+    }
+    \only<3>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Decoder (3 of 4).pdf}
+        \end{figure}
+    }
+    \only<4>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Decoder (4 of 4).pdf}
+        \end{figure}
+    }
+\end{frame}
+
+% \begin{frame}
+%     \frametitle{Flowchart}
+
+%     \only<1>{
+%         \begin{figure}[ht!]
+%             \resizebox{0.93 \textwidth}{!}{
+%                 \includegraphics[page=1]{tikz/NS-BRKGA flowchart (1 of 12).pdf}
+%             }
+%         \end{figure}
+%     }
+%     \only<2>{
+%         \begin{figure}[ht!]
+%             \resizebox{0.93 \textwidth}{!}{
+%                 \includegraphics[page=1]{tikz/NS-BRKGA flowchart (2 of 12).pdf}
+%             }
+%         \end{figure}
+%     }
+%     \only<3>{
+%         \begin{figure}[ht!]
+%             \resizebox{0.93 \textwidth}{!}{
+%                 \includegraphics[page=1]{tikz/NS-BRKGA flowchart (3 of 12).pdf}
+%             }
+%         \end{figure}
+%     }
+%     \only<4>{
+%         \begin{figure}[ht!]
+%             \resizebox{0.93 \textwidth}{!}{
+%                 \includegraphics[page=1]{tikz/NS-BRKGA flowchart (4 of 12).pdf}
+%             }
+%         \end{figure}
+%     }
+%     \only<5>{
+%         \begin{figure}[ht!]
+%             \resizebox{0.93 \textwidth}{!}{
+%                 \includegraphics[page=1]{tikz/NS-BRKGA flowchart (5 of 12).pdf}
+%             }
+%         \end{figure}
+%     }
+%     \only<6>{
+%         \begin{figure}[ht!]
+%             \resizebox{0.93 \textwidth}{!}{
+%                 \includegraphics[page=1]{tikz/NS-BRKGA flowchart (6 of 12).pdf}
+%             }
+%         \end{figure}
+%     }
+%     \only<7>{
+%         \begin{figure}[ht!]
+%             \resizebox{0.93 \textwidth}{!}{
+%                 \includegraphics[page=1]{tikz/NS-BRKGA flowchart (7 of 12).pdf}
+%             }
+%         \end{figure}
+%     }
+%     \only<8>{
+%         \begin{figure}[ht!]
+%             \resizebox{0.93 \textwidth}{!}{
+%                 \includegraphics[page=1]{tikz/NS-BRKGA flowchart (8 of 12).pdf}
+%             }
+%         \end{figure}
+%     }
+%     \only<9>{
+%         \begin{figure}[ht!]
+%             \resizebox{0.93 \textwidth}{!}{
+%                 \includegraphics[page=1]{tikz/NS-BRKGA flowchart (9 of 12).pdf}
+%             }
+%         \end{figure}
+%     }
+%     \only<10>{
+%         \begin{figure}[ht!]
+%             \resizebox{0.93 \textwidth}{!}{
+%                 \includegraphics[page=1]{tikz/NS-BRKGA flowchart (10 of 12).pdf}
+%             }
+%         \end{figure}
+%     }
+%     \only<11>{
+%         \begin{figure}[ht!]
+%             \resizebox{0.93 \textwidth}{!}{
+%                 \includegraphics[page=1]{tikz/NS-BRKGA flowchart (11 of 12).pdf}
+%             }
+%         \end{figure}
+%     }
+%     \only<12->{
+%         \begin{figure}[ht!]
+%             \resizebox{0.93 \textwidth}{!}{
+%                 \includegraphics[page=1]{tikz/NS-BRKGA flowchart (12 of 12).pdf}
+%             }
+%         \end{figure}
+%     }
+% \end{frame}
+
+\begin{frame}
+    \frametitle{Evolution}
+
+    \only<1>{
+        \begin{figure}[ht!]
+            \resizebox{0.85 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/NS-BRKGA evolution (1 of 9).pdf}
+            }
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}[ht!]
+            \resizebox{0.85 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/NS-BRKGA evolution (2 of 9).pdf}
+            }
+        \end{figure}
+    }
+    \only<3>{
+        \begin{figure}[ht!]
+            \resizebox{0.85 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/NS-BRKGA evolution (3 of 9).pdf}
+            }
+        \end{figure}
+    }
+    \only<4>{
+        \begin{figure}[ht!]
+            \resizebox{0.85 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/NS-BRKGA evolution (4 of 9).pdf}
+            }
+        \end{figure}
+    }
+    \only<5>{
+        \begin{figure}[ht!]
+            \resizebox{0.85 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/NS-BRKGA evolution (5 of 9).pdf}
+            }
+        \end{figure}
+    }
+    \only<6>{
+        \begin{figure}[ht!]
+            \resizebox{0.85 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/NS-BRKGA evolution (6 of 9).pdf}
+            }
+        \end{figure}
+    }
+    \only<7>{
+        \begin{figure}[ht!]
+            \resizebox{0.85 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/NS-BRKGA evolution (7 of 9).pdf}
+            }
+        \end{figure}
+    }
+    \only<8>{
+        \begin{figure}[ht!]
+            \resizebox{0.85 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/NS-BRKGA evolution (8 of 9).pdf}
+            }
+        \end{figure}
+    }
+    \only<9>{
+        \begin{figure}[ht!]
+            \resizebox{0.85 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/NS-BRKGA evolution (9 of 9).pdf}
+            }
+        \end{figure}
+    }
+\end{frame}
+
+\begin{frame}
+    \frametitle{Non-dominated Sort}
+
+    \centering        
+
+    \only<1>{
+        \begin{figure}[ht!]
+            \scalebox{0.88}{
+                \includegraphics[page=1]{tikz/Non-dominated Sets of a Two-Objective Optimization Problem (1 of 4) v2.0.pdf}
+            }
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}[ht!]
+            \scalebox{0.88}{
+                \includegraphics[page=1]{tikz/Non-dominated Sets of a Two-Objective Optimization Problem (2 of 4) v2.0.pdf}
+            }
+        \end{figure}
+    }
+    \only<3>{
+        \begin{figure}[ht!]
+            \scalebox{0.88}{
+                \includegraphics[page=1]{tikz/Non-dominated Sets of a Two-Objective Optimization Problem (3 of 4) v2.0.pdf}
+            }
+        \end{figure}
+    }
+    \only<4->{
+        \begin{figure}[ht!]
+            \scalebox{0.88}{
+                \includegraphics[page=1]{tikz/Non-dominated Sets of a Two-Objective Optimization Problem (4 of 4) v2.0.pdf}
+            }
+        \end{figure}
+    }
+
+    \onslide<2->{
+        $\textcolor{blue}{S^{\star}_{1} = \{x_{C}, x_{E}\}}$
+    }
+    \onslide<5->{
+        $\prec$
+    }
+    \onslide<3->{
+        $\textcolor{orange}{S^{\star}_{2} = \{x_{A}, x_{B}, x_{F}\}}$
+    }
+    \onslide<5->{
+        $\prec$
+    }
+    \onslide<4->{
+        $\textcolor{black!50!green}{S^{\star}_{3} = \{x_{D}\}}$
+    }
+\end{frame}
+
+\begin{frame}
+    \frametitle{Crowding Distance}
+    
+    \only<1>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Crowding Distance (1 of 4).pdf}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Crowding Distance (2 of 4).pdf}
+        \end{figure}
+    }
+    \only<3>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Crowding Distance (3 of 4).pdf}
+        \end{figure}
+    }
+    \only<4->{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Crowding Distance (4 of 4).pdf}
+        \end{figure}
+    }
+\end{frame}
+
+\begin{frame}
+    \frametitle{Selecting the elite set}
+
+    There is a minimum $p^{e}_{\min}$ and a maximum $p^{e}_{\max}$ size \\ that need to be respected.
+
+    ~\\
+
+    We try to fit all the non-dominated solutions from \\ the current population in the elite set.
+
+    ~\\
+
+    We also try to maximize the diversity in the genotype space.
+\end{frame}
+
+% \begin{frame}
+%     \frametitle{Selecting the elite set}
+
+%     \begin{algorithm}[H]
+%         \caption{Select elite set}
+%         \label{algorithm:select-elite-set}
+%         \begin{algorithmic}[1]
+%             \State $P^{e}_{t} \gets P_{t}[1 : p^{e}_{\min}]$
+%             \If{$|P^{e}_{t}| < |S^{\star}_{1}|$}
+%                 \State $P^{e}_{t} \gets S^{\star}_{1}$
+%             \EndIf
+%             \If{$|P^{e}_{t}| > p^{e}_{\max}$}
+%                 \State $P^{e}_{t} \gets P_{t}[1 : p^{e}_{\max}]$
+%             \EndIf
+%             \For{$p \gets |P^{e}_{t}| + 1$ \textbf{to} $p^{e}_{\max}$}
+%                 \If{$D(P^{e}_{t}) < D(P_{t}[1 : p])$}
+%                     \State $P^{e}_{t} \gets P_{t}[1 : p]$
+%                 \EndIf
+%             \EndFor
+%         \end{algorithmic}
+%     \end{algorithm}
+% \end{frame}
+
+% \begin{frame}
+%     \frametitle{Diversity Measures}
+
+%     The following diversity measures are available:
+%     \begin{itemize}
+%         \onslide<2->{
+%             \item Average distance to centroid: $\displaystyle D_{v}(P) = \frac{1}{|P|} \sum_{i = 1}^{|P|}{\lVert P[i] - \bar{P} \rVert}$
+%             ,\\ where $\displaystyle \bar{P} = \frac{1}{|P|}\sum_{i = 1}^{|P|}{P[i]}$ is the centroid of the population.
+%         }
+%         \onslide<3->{
+%             \item Average distance between all pairs: $\displaystyle D_{v}(P) = \frac{2}{|P| (|P| - 1)} \sum_{i = 1}^{|P| - 1}{\sum_{j = i + 1}^{|P|}{\lVert P[i] - P[j] \rVert}}$
+%         }
+%         \onslide<4->{
+%             \item Power mean based: $\displaystyle D_{v}(P) = \sqrt[\beta]{\frac{1}{|P|} \sum_{i = 1}^{|P| - 1}{\left(\frac{1}{|P| - 1} \sum_{j = 1}^{|P|}{\lVert P[i] - P[j] \rVert^{\alpha}}\right)}}$,\\ with $\alpha = -\infty$ and $\beta = 1$.
+%         }
+%     \end{itemize}
+% \end{frame}
+
+\begin{frame}
+    \frametitle{Multi-Parent Biased Crossover}
+    
+    \only<2>{
+        \begin{figure}[ht!]
+            \resizebox{1.00 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-parent biased crossover v2.0 (1 of 11).pdf}
+            }
+        \end{figure}
+    }
+    \only<3>{
+        \begin{figure}[ht!]
+            \resizebox{1.00 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-parent biased crossover v2.0 (2 of 11).pdf}
+            }
+        \end{figure}
+    }
+    \only<4>{
+        \begin{figure}[ht!]
+            \resizebox{1.00 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-parent biased crossover v2.0 (3 of 11).pdf}
+            }
+        \end{figure}
+    }
+    \only<5>{
+        \begin{figure}[ht!]
+            \resizebox{1.00 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-parent biased crossover v2.0 (4 of 11).pdf}
+            }
+        \end{figure}
+    }
+    \only<6>{
+        \begin{figure}[ht!]
+            \resizebox{1.00 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-parent biased crossover v2.0 (5 of 11).pdf}
+            }
+        \end{figure}
+    }
+    \only<7>{
+        \begin{figure}[ht!]
+            \resizebox{1.00 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-parent biased crossover v2.0 (6 of 11).pdf}
+            }
+        \end{figure}
+    }
+    \only<8>{
+        \begin{figure}[ht!]
+            \resizebox{1.00 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-parent biased crossover v2.0 (7 of 11).pdf}
+            }
+        \end{figure}
+    }
+    \only<9>{
+        \begin{figure}[ht!]
+            \resizebox{1.00 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-parent biased crossover v2.0 (8 of 11).pdf}
+            }
+        \end{figure}
+    }
+    \only<10>{
+        \begin{figure}[ht!]
+            \resizebox{1.00 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-parent biased crossover v2.0 (9 of 11).pdf}
+            }
+        \end{figure}
+    }
+    \only<11>{
+        \begin{figure}[ht!]
+            \resizebox{1.00 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-parent biased crossover v2.0 (10 of 11).pdf}
+            }
+        \end{figure}
+    }
+    \only<12>{
+        \begin{figure}[ht!]
+            \resizebox{1.00 \textwidth}{!}{
+                \includegraphics[page=1]{tikz/Multi-parent biased crossover v2.0 (11 of 11).pdf}
+            }
+        \end{figure}
+    }
+\end{frame}
+
+% \begin{frame}
+%     \frametitle{Implicit Path-Relinking}
+    
+%     Is a local search procedure that leverages the \\ generic unit hypercube representation.
+
+%     ~\\
+
+%     \onslide<2->{
+%         The following different routines are available:
+%     }
+%     \begin{itemize}
+%         \onslide<3->{
+%             \item Direct path-relinking;
+%         }
+%         \onslide<4->{
+%             \item Permutation-based path-relinking.
+%         }
+%     \end{itemize}
+% \end{frame}
+
+\section[Computational Experiments]{Computational Experiments}
+
+\begin{frame}[plain] % The optional argument 'plain' hides the headline and footline
+	\begin{center}
+		{\Huge Computational Experiments}
+	\end{center}
+\end{frame}
+
+\begin{frame}
+    \frametitle{ZDT test suite}
+
+    We consider the following five continuous bi-objective test problems from the ZDT test suite, named after its authors \\ Zitzler, Deb, and Thiele:
+
+    ~\\
+
+    \begin{table}[]
+    \centering
+    \begin{tabular}{@{}c|c@{}}
+    \toprule
+    \textbf{Test function} & \textbf{Pareto-optimal front} \\ \midrule
+    ZDT1                   & convex                        \\
+    ZDT2                   & non-convex                    \\
+    ZDT3                   & disconnected                  \\
+    ZDT4                   & multimodal                    \\
+    ZDT6                   & non-uniform                   \\ \bottomrule
+    \end{tabular}
+    \end{table}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Compared algorithms}
+
+    Our algorithm was compared with the following algorithms\footnote{Implementations at: \url{https://esa.github.io/pagmo2/}}:
+
+    ~\\
+    
+    \begin{itemize}
+        \onslide<2->{
+            \item Elitist Non-dominated Sorting Genetic Algorithm~(NSGA-II),
+        }
+        \onslide<3->{
+            \item Non-dominated Sorting Particle Swarm Optimization~(NSPSO),
+        }
+        \onslide<4->{
+            \item Multi-Objective Evolutionary Algorithm by Decomposition \\ with Differential Evolution~(MOEA/D-DE),
+        }
+        \onslide<5->{
+            \item Multi-objective Hypervolume-based \\ Ant Colony Optimizer~(MHACO),
+        }
+        \onslide<6->{
+            \item Improved Harmony Search~(IHS).
+        }
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Experimental Settings}
+
+    We performed $25$ independent runs of each algorithm on each test problem on a computer with a CPU of 3.30GHz and 32GB of RAM with a time limit of $10$ minutes.
+\end{frame}
+
+\begin{frame}
+    \frametitle{Modified Inverted Generational Distance ($IGD^{+}_{p}$)}
+    \framesubtitle{Definition}
+    
+    \only<1>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Modified Inverted Generational Distance (1 of 4).pdf}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Modified Inverted Generational Distance (2 of 4).pdf}
+        \end{figure}
+    }
+    \only<3>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Modified Inverted Generational Distance (3 of 4).pdf}
+        \end{figure}
+    }
+    \only<4>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Modified Inverted Generational Distance (4 of 4).pdf}
+        \end{figure}
+    }
+\end{frame}
+
+\begin{frame}
+    \frametitle{Modified Inverted Generational Distance ($IGD^{+}_{p}$)}
+    \framesubtitle{Results}
+\resizebox{\textwidth}{!}{
+\footnotesize
+\begin{tabular}{@{}cc|cccccc@{}}
+\toprule
+\multicolumn{2}{c|}{\begin{tabular}[c]{@{}c@{}}Test\\ Problem\end{tabular}} & NSGA-II                                               & NSPSO                                                 & MOEA/D-DE                                    & MHACO                   & IHS                     & NS-BRKGA                                     \\ \midrule
+                                                & $\mu$                     & \cellcolor[HTML]{9F9F9F}\textit{\textbf{0.000000206}} & \cellcolor[HTML]{DFDFDF}\textit{0.000000506}          & \cellcolor[HTML]{BFBFBF}\textbf{0.000000232} & 0.000005090             & 0.000155936             & 0.000038303                                  \\
+\multirow{-2}{*}{ZDT1}                          & \scriptsize $\sigma$      & \scriptsize 0.000000010                               & \scriptsize 0.000000039                               & \scriptsize 0.000000019                      & \scriptsize 0.000000730 & \scriptsize 0.000056502 & \scriptsize 0.000082303                      \\ \hline
+                                                & $\mu$                     & \cellcolor[HTML]{9F9F9F}\textit{\textbf{0.000000090}} & \cellcolor[HTML]{DFDFDF}\textit{0.000000223}          & \cellcolor[HTML]{BFBFBF}\textbf{0.000000105} & 0.016577252             & 0.000090137             & 0.000107046                                  \\
+\multirow{-2}{*}{ZDT2}                          & \scriptsize $\sigma$      & \scriptsize 0.000000005                               & \scriptsize 0.000000017                               & \scriptsize 0.000000009                      & \scriptsize 0.000141936 & \scriptsize 0.000055435 & \scriptsize 0.000288683                      \\ \hline
+                                                & $\mu$                     & \cellcolor[HTML]{9F9F9F}\textit{\textbf{0.000000032}} & \cellcolor[HTML]{DFDFDF}\textit{0.000000057}          & \cellcolor[HTML]{BFBFBF}\textbf{0.000000039} & 0.000000333             & 0.000158725             & 0.000160635                                  \\
+\multirow{-2}{*}{ZDT3}                          & \scriptsize $\sigma$      & \scriptsize 0.000000004                               & \scriptsize 0.000000007                               & \scriptsize 0.000000003                      & \scriptsize 0.000000363 & \scriptsize 0.000047707 & \scriptsize 0.000263887                      \\ \hline
+                                                & $\mu$                     & \cellcolor[HTML]{9F9F9F}\textit{\textbf{0.000000000}} & 0.002074863                                           & \cellcolor[HTML]{DFDFDF}\textit{0.000000104} & 0.149185200             & 0.000001646             & \cellcolor[HTML]{BFBFBF}\textbf{0.000000003} \\
+\multirow{-2}{*}{ZDT4}                          & \scriptsize $\sigma$      & \scriptsize 0.000000000                               & \scriptsize 0.003161862                               & \scriptsize 0.000000511                      & \scriptsize 0.024218105 & \scriptsize 0.000001533 & \scriptsize 0.000000007                      \\ \hline
+                                                & $\mu$                     & \cellcolor[HTML]{BFBFBF}\textbf{0.000000015}          & \cellcolor[HTML]{9F9F9F}\textit{\textbf{0.000000011}} & \cellcolor[HTML]{DFDFDF}\textit{0.000000509} & 0.002534352             & 0.050227096             & 0.000000797                                  \\
+\multirow{-2}{*}{ZDT6}                          & \scriptsize $\sigma$      & \scriptsize 0.000000001                               & \scriptsize 0.000000002                               & \scriptsize 0.000002446                      & \scriptsize 0.002112024 & \scriptsize 0.009943052 & \scriptsize 0.000001057                      \\ \midrule
+                                                & $\mu$                     & \cellcolor[HTML]{9F9F9F}\textit{\textbf{0.000000069}} & 0.000415132                                           & \cellcolor[HTML]{BFBFBF}\textbf{0.000000198} & 0.033660445             & 0.010126708             & \cellcolor[HTML]{DFDFDF}\textit{0.000061357} \\
+\multirow{-2}{*}{All}                           & \scriptsize $\sigma$      & \scriptsize 0.000000076                               & \scriptsize 0.001621483                               & \scriptsize 0.000001112                      & \scriptsize 0.059296415 & \scriptsize 0.020600783 & \scriptsize 0.000186903                      \\ \bottomrule
+\end{tabular}
+}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Modified Inverted Generational Distance ($IGD^{+}_{p}$)}
+    \framesubtitle{Results}
+    
+    \begin{figure}[ht!]
+        \includegraphics[width=0.75\linewidth]{Images/igd_plus_mean_snapshots.png}
+    \end{figure}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Hypervolume Ratio ($HVR$)}
+    \framesubtitle{Definition}
+    
+    \only<1>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Hypervolume Ratio (1 of 6).pdf}
+        \end{figure}
+    }
+    \only<2>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Hypervolume Ratio (2 of 6).pdf}
+        \end{figure}
+    }
+    \only<3>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Hypervolume Ratio (3 of 6).pdf}
+        \end{figure}
+    }
+    \only<4>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Hypervolume Ratio (4 of 6).pdf}
+        \end{figure}
+    }
+    \only<5>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Hypervolume Ratio (5 of 6).pdf}
+        \end{figure}
+    }
+    \only<6>{
+        \begin{figure}[ht!]
+            \includegraphics[page=1]{tikz/Hypervolume Ratio (6 of 6).pdf}
+        \end{figure}
+    }
+\end{frame}
+
+\begin{frame}
+    \frametitle{Hypervolume Ratio ($HVR$)}
+    \framesubtitle{Results}
+    \resizebox{\textwidth}{!}{
+\centering
+\footnotesize
+\begin{tabular}{@{}cc|cccccc@{}}
+\toprule
+\multicolumn{2}{c|}{\begin{tabular}[c]{@{}c@{}}Test\\ Problem\end{tabular}} & NSGA-II                                            & NSPSO                                     & MOEA/D-DE                                 & MHACO                & IHS                  & NS-BRKGA                                  \\ \midrule
+                                                & $\mu$                     & \cellcolor[HTML]{9F9F9F}\textit{\textbf{0.999904}} & \cellcolor[HTML]{DFDFDF}\textit{0.999697} & \cellcolor[HTML]{BFBFBF}\textbf{0.999867} & 0.998605             & 0.992307             & 0.998261                                  \\
+\multirow{-2}{*}{ZDT1}                          & \scriptsize $\sigma$      & \scriptsize 0.000005                               & \scriptsize 0.000017                      & \scriptsize 0.000013                      & \scriptsize 0.000104 & \scriptsize 0.001392 & \scriptsize 0.001802                      \\ \hline
+                                                & $\mu$                     & \cellcolor[HTML]{9F9F9F}\textit{\textbf{0.999866}} & \cellcolor[HTML]{DFDFDF}\textit{0.999674} & \cellcolor[HTML]{BFBFBF}\textbf{0.999830} & 0.950784             & 0.991832             & 0.996754                                  \\
+\multirow{-2}{*}{ZDT2}                          & \scriptsize $\sigma$      & \scriptsize 0.000005                               & \scriptsize 0.000016                      & \scriptsize 0.000013                      & \scriptsize 0.000397 & \scriptsize 0.002181 & \scriptsize 0.003723                      \\ \hline
+                                                & $\mu$                     & \cellcolor[HTML]{9F9F9F}\textit{\textbf{1.000025}} & 0.969324                                  & \cellcolor[HTML]{DFDFDF}\textit{0.969332} & 0.968824             & 0.957010             & \cellcolor[HTML]{BFBFBF}\textbf{0.995768} \\
+\multirow{-2}{*}{ZDT3}                          & \scriptsize $\sigma$      & \scriptsize 0.000005                               & \scriptsize 0.000007                      & \scriptsize 0.000011                      & \scriptsize 0.000293 & \scriptsize 0.001377 & \scriptsize 0.004164                      \\ \hline
+                                                & $\mu$                     & \cellcolor[HTML]{9F9F9F}\textit{\textbf{0.999999}} & 0.981906                                  & \cellcolor[HTML]{DFDFDF}\textit{0.999963} & 0.800023             & 0.999132             & \cellcolor[HTML]{BFBFBF}\textbf{0.999986} \\
+\multirow{-2}{*}{ZDT4}                          & \scriptsize $\sigma$      & \scriptsize 0.000000                               & \scriptsize 0.023609                      & \scriptsize 0.000004                      & \scriptsize 0.016107 & \scriptsize 0.000409 & \scriptsize 0.000026                      \\ \hline
+                                                & $\mu$                     & \cellcolor[HTML]{9F9F9F}\textit{\textbf{0.999943}} & \cellcolor[HTML]{DFDFDF}\textit{0.940268} & 0.940222                                  & 0.915730             & 0.742360             & \cellcolor[HTML]{BFBFBF}\textbf{0.998976} \\
+\multirow{-2}{*}{ZDT6}                          & \scriptsize $\sigma$      & \scriptsize 0.000006                               & \scriptsize 0.000005                      & \scriptsize 0.000095                      & \scriptsize 0.020137 & \scriptsize 0.017430 & \scriptsize 0.000859                      \\ \midrule
+                                                & $\mu$                     & \cellcolor[HTML]{9F9F9F}\textit{\textbf{0.999947}} & 0.978174                                  & \cellcolor[HTML]{DFDFDF}\textit{0.981843} & 0.926793             & 0.936528             & \cellcolor[HTML]{BFBFBF}\textbf{0.997949} \\
+\multirow{-2}{*}{All}                           & \scriptsize $\sigma$      & \scriptsize 0.000059                               & \scriptsize 0.024551                      & \scriptsize 0.024036                      & \scriptsize 0.070039 & \scriptsize 0.098895 & \scriptsize 0.003021                      \\ \bottomrule
+\end{tabular}
+}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Hypervolume Ratio ($HVR$)}
+    \framesubtitle{Results}
+    
+    \begin{figure}[ht!]
+        \includegraphics[width=0.75\linewidth]{Images/hypervolume_mean_snapshots.png}
+    \end{figure}
+\end{frame}
+
+\section[Final Remarks]{Final Remarks}
+
+\begin{frame}[plain] % The optional argument 'plain' hides the headline and footline
+	\begin{center}
+		{\Huge Final Remarks}
+	\end{center}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Previous Works}
+
+    Previous versions of the NS-BRKGA have already been successfully applied to the following combinatorial MOPS:
+
+    ~\\
+
+    \begin{itemize}
+        \onslide<2->{
+            \item Bi-Objective Traveling Salesman Problem;
+        }
+
+        ~\\
+
+        \onslide<3->{
+            \item Multi-Objective Multi-Dimensional Knapsack Problem;
+        }
+
+        ~\\
+
+        \onslide<4->{
+            \item Multi-Objective Flexible Job-Shop Scheduling Problem.
+        }
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Future Work}
+
+    Apply the NS-BRKGA to the following continuous MOPS:
+
+    ~\\
+
+    \begin{itemize}
+        \onslide<2->{
+            \item DTLZ;
+        }
+
+        ~\\
+
+        \onslide<3->{
+            \item WFG.
+        }
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Future Work}
+
+    Apply the NS-BRKGA to the following combinatorial MOPS:
+
+    ~\\
+
+    \begin{itemize}
+        \onslide<2->{
+            \item Dengue Nebulizer Vehicle Routing Problem
+            \begin{itemize}
+                \onslide<3->{
+                    \item[$\diamond$] minimize distance traveled
+                }
+                \onslide<4->{
+                    \item[$\diamond$] maximize street coverage
+                }
+            \end{itemize}
+        }
+
+        ~\\
+
+        \onslide<5->{
+            \item Districting Problem applied to Meter Reading
+            \begin{itemize}
+                \onslide<6->{
+                    \item[$\diamond$] minimize the number of connected components of the districts
+                }
+                \onslide<7->{
+                    \item[$\diamond$] minimize the workload imbalance of the districts
+                }
+                \onslide<8->{
+                    \item[$\diamond$] maximize the compactness of the districts
+                }
+            \end{itemize}
+        }
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Acknowledgments}
+    
+    This work was funded by FAPESP, process number 2015/11937-9, and by Santander.
+
+    ~\\
+    
+    ~\\
+
+    \begin{columns}[T]
+        \column{.48\textwidth} % Left column and width
+            \resizebox{0.90 \textwidth}{!}{
+                \centering
+                \includegraphics[width=0.90\linewidth]{Images/fapesp-img.jpg}
+            }
+        \column{.48\textwidth} % Right column and width
+            \resizebox{0.95 \textwidth}{!}{
+                \centering
+                \includegraphics[width=0.95\linewidth]{Images/santander.png}
+            }
+    \end{columns}
+
+    ~\\
+    
+    ~\\
+
+    The opinions, hypotheses, and conclusions or recommendations expressed in this material are the responsibility of the author(s) and do not necessarily reflect the views of SANTANDER.
+\end{frame}
+
+\begin{frame}[plain] % The optional argument 'plain' hides the headline and footline
+	\begin{center}
+		{\Huge The End}
+		
+		\bigskip\bigskip % Vertical whitespace
+
+            \onslide<2->{
+		      {\LARGE Questions? Comments?}
+            }
+	\end{center}
+\end{frame}
+
+%----------------------------------------------------------------------------------------
+
+\end{document} 
